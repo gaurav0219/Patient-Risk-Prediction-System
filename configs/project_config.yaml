@@ -1,0 +1,28 @@
+project:
+  name: Patient Risk Prediction System
+  use_case: Patient risk prediction
+  target_column: Churn
+  positive_class_label: Yes
+dataset:
+  name: IBM Telco Customer Churn
+  description: Telecom customer churn data used as a realistic proxy for patient/customer dropout and non-adherence risk.
+  urls:
+    - https://community.watsonanalytics.com/wp-content/uploads/2015/03/WA_Fn-UseC_-Telco-Customer-Churn.csv
+    - https://raw.githubusercontent.com/SaeidRostami/Customer_Churn/master/WA_Fn-UseC_-Telco-Customer-Churn.csv
+  local_filename: WA_Fn-UseC_-Telco-Customer-Churn.csv
+training:
+  random_state: 42
+  test_size: 0.2
+  validation_size: 0.2
+  cv_folds: 5
+  xgb_tuning_trials: 20
+  xgb_cv_folds: 3
+  probability_threshold: 0.5
+  threshold_metric: f1
+  threshold_grid_size: 301
+  early_stopping_rounds: 50
+  shap_sample_size: 500
+  test_prediction_export_rows: 200
+reporting:
+  top_n_drivers: 5
+  min_segment_size: 75

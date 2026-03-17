@@ -1,0 +1,103 @@
+{
+  "project": "Patient Risk Prediction System",
+  "use_case": "Patient risk prediction",
+  "dataset_name": "IBM Telco Customer Churn",
+  "rows": 7043,
+  "columns": 21,
+  "split_summary": {
+    "development_rows": 5634,
+    "validation_rows": 1127,
+    "test_rows": 1409
+  },
+  "class_balance": {
+    "negative_count": 4139.0,
+    "positive_count": 1495.0,
+    "positive_rate": 0.2653532126375577
+  },
+  "best_model": "xgboost",
+  "model_selection_basis": "highest cross-validated ROC-AUC on development data",
+  "threshold_metric": "f1",
+  "selected_threshold": 0.6384990215301514,
+  "best_model_metrics": {
+    "cv_roc_auc_mean": 0.8499038687920883,
+    "cv_average_precision_mean": 0.6674960582864597,
+    "cv_precision_mean": 0.5154482566889537,
+    "cv_recall_mean": 0.8046822742474916,
+    "cv_f1_mean": 0.628161719677805,
+    "validation_roc_auc": 0.8540000484707478,
+    "validation_average_precision": 0.6790593635291764,
+    "validation_precision": 0.6466876971608833,
+    "validation_recall": 0.68561872909699,
+    "validation_f1": 0.6655844155844156,
+    "test_roc_auc": 0.8457180500658761,
+    "test_average_precision": 0.6601239459758877,
+    "test_precision": 0.589622641509434,
+    "test_recall": 0.6684491978609626,
+    "test_f1": 0.6265664160401002,
+    "selected_threshold": 0.6384990215301514
+  },
+  "best_xgb_params": {
+    "n_estimators": 531,
+    "learning_rate": 0.02450001073565503,
+    "max_depth": 3,
+    "min_child_weight": 4,
+    "subsample": 0.7638141627093615,
+    "colsample_bytree": 0.8918424713352255,
+    "gamma": 1.9126724140656393,
+    "reg_alpha": 1.9132570498012023,
+    "reg_lambda": 0.26100256506134767
+  },
+  "production_xgb_params": {
+    "n_estimators": 265,
+    "learning_rate": 0.02450001073565503,
+    "max_depth": 3,
+    "min_child_weight": 4,
+    "subsample": 0.7638141627093615,
+    "colsample_bytree": 0.8918424713352255,
+    "gamma": 1.9126724140656393,
+    "reg_alpha": 1.9132570498012023,
+    "reg_lambda": 0.26100256506134767
+  },
+  "top_global_drivers": [
+    {
+      "source_feature": "contract_term_months",
+      "mean_abs_shap": 0.6445838212966919
+    },
+    {
+      "source_feature": "tenure",
+      "mean_abs_shap": 0.40705421566963196
+    },
+    {
+      "source_feature": "OnlineSecurity",
+      "mean_abs_shap": 0.22169415652751923
+    },
+    {
+      "source_feature": "has_fiber_optic",
+      "mean_abs_shap": 0.17931868135929108
+    },
+    {
+      "source_feature": "TechSupport",
+      "mean_abs_shap": 0.15940803289413452
+    },
+    {
+      "source_feature": "is_electronic_check",
+      "mean_abs_shap": 0.1584353893995285
+    },
+    {
+      "source_feature": "charges_per_month_est",
+      "mean_abs_shap": 0.1327017843723297
+    },
+    {
+      "source_feature": "is_month_to_month",
+      "mean_abs_shap": 0.11888298392295837
+    },
+    {
+      "source_feature": "PaperlessBilling",
+      "mean_abs_shap": 0.11518945544958115
+    },
+    {
+      "source_feature": "MonthlyCharges",
+      "mean_abs_shap": 0.11412782967090607
+    }
+  ]
+}
